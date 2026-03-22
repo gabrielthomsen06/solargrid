@@ -167,7 +167,7 @@ body {
 .form-control::placeholder { color: var(--text-muted) !important; }
 .form-select option { background: var(--bg-elevated); color: var(--text-primary); }
 
-.table { color: var(--text-primary) !important; margin-bottom: 0; }
+.table { color: var(--text-secondary) !important; margin-bottom: 0; background: transparent !important; }
 .table thead th {
   background: var(--bg-input) !important; color: var(--text-muted) !important;
   font-size: 11px; font-weight: 700; text-transform: uppercase;
@@ -177,10 +177,12 @@ body {
 .table tbody td {
   padding: 14px 16px; vertical-align: middle;
   border-bottom: 1px solid var(--border-default) !important;
+  color: var(--text-secondary) !important; background: transparent !important;
 }
-.table tbody tr { transition: background 0.15s; }
+.table tbody tr { transition: background 0.15s; background: transparent !important; }
 .table tbody tr:hover { background: var(--bg-surface-hover) !important; }
-.table-hover > tbody > tr:hover > * { --bs-table-bg-state: var(--bg-surface-hover); color: var(--text-primary); }
+.table tbody tr:hover td { background: var(--bg-surface-hover) !important; }
+.table-hover > tbody > tr:hover > * { --bs-table-bg-state: var(--bg-surface-hover); color: var(--text-secondary); }
 
 .kpi-glow-green { box-shadow: 0 0 30px rgba(16, 185, 129, 0.08); }
 .kpi-glow-amber { box-shadow: 0 0 30px rgba(245, 158, 11, 0.08); }
@@ -1571,19 +1573,19 @@ export default function SolarGridCare() {
   function renderLanding() {
     const profiles = [
       {
-        role: "admin", title: "Administrador", user: "Admin Master",
+        role: "admin", title: "Administrador",
         desc: "Gerencie clientes, técnicos, ordens de serviço e relatórios do sistema.",
         icon: Shield, color: "#A78BFA",
         bg: "rgba(167,139,250,0.12)", glow: "rgba(167,139,250,0.08)",
       },
       {
-        role: "tecnico", title: "Técnico", user: "Carlos Santos",
+        role: "tecnico", title: "Técnico",
         desc: "Acompanhe e atualize suas ordens de serviço e manutenções atribuídas.",
         icon: Wrench, color: "#60A5FA",
         bg: "rgba(96,165,250,0.12)", glow: "rgba(96,165,250,0.08)",
       },
       {
-        role: "cliente", title: "Cliente", user: "João Silva",
+        role: "cliente", title: "Cliente",
         desc: "Solicite manutenções e acompanhe o status das suas solicitações em tempo real.",
         icon: User, color: "#34D399",
         bg: "rgba(52,211,153,0.12)", glow: "rgba(52,211,153,0.08)",
@@ -1623,7 +1625,6 @@ export default function SolarGridCare() {
                   <p.icon size={28} color={p.color} />
                 </div>
                 <div className="landing-card-title">{p.title}</div>
-                <div className="landing-card-user" style={{ color: p.color }}>{p.user}</div>
                 <div className="landing-card-desc">{p.desc}</div>
                 <div className="landing-card-enter">
                   Acessar painel <ArrowUpRight size={14} />
