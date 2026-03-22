@@ -236,6 +236,115 @@ body {
   50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
 }
 
+/* ─── Landing Page ─── */
+.landing-page {
+  min-height: 100vh; background: #0B1120;
+  position: relative; overflow: hidden;
+}
+.landing-page::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16,185,129,0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(96,165,250,0.04), transparent),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(167,139,250,0.04), transparent);
+  pointer-events: none;
+}
+.landing-grid {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.landing-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 100vh; padding: 40px 20px;
+}
+.landing-logo-glow {
+  width: 80px; height: 80px; border-radius: 24px;
+  background: linear-gradient(135deg, #10B981, #059669);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 32px; position: relative;
+  box-shadow: 0 0 60px rgba(16,185,129,0.25), 0 0 120px rgba(16,185,129,0.1);
+  animation: floatLogo 3s ease-in-out infinite;
+}
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.landing-title {
+  font-size: 56px; font-weight: 900; letter-spacing: -0.04em;
+  text-align: center; line-height: 1.1; margin-bottom: 16px;
+  color: #F1F5F9;
+}
+.landing-title span { color: #10B981; }
+@media (max-width: 768px) { .landing-title { font-size: 36px; } }
+.landing-subtitle {
+  font-size: 18px; color: #94A3B8; text-align: center;
+  max-width: 580px; line-height: 1.7; margin-bottom: 56px; font-weight: 500;
+}
+.landing-cards {
+  display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 48px; max-width: 900px;
+}
+.landing-card {
+  background: rgba(17,24,39,0.8); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px; padding: 36px 32px; width: 270px;
+  cursor: pointer; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center; position: relative; overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+.landing-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+  opacity: 0; transition: opacity 0.35s;
+}
+.landing-card:hover::before { opacity: 1; }
+.landing-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--card-glow);
+}
+.landing-card-icon {
+  width: 64px; height: 64px; border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; transition: transform 0.3s;
+}
+.landing-card:hover .landing-card-icon { transform: scale(1.1); }
+.landing-card-title {
+  font-size: 18px; font-weight: 800; color: #F1F5F9;
+  margin-bottom: 6px; letter-spacing: -0.02em;
+}
+.landing-card-user {
+  font-size: 13px; font-weight: 600; margin-bottom: 14px;
+}
+.landing-card-desc {
+  font-size: 13px; color: #64748B; line-height: 1.6;
+}
+.landing-card-enter {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 20px; font-size: 13px; font-weight: 700;
+  color: #64748B; transition: all 0.25s;
+}
+.landing-card:hover .landing-card-enter { color: #F1F5F9; gap: 12px; }
+.landing-features {
+  display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 32px;
+}
+.landing-feature {
+  display: flex; align-items: center; gap: 10px;
+  color: #64748B; font-size: 13px; font-weight: 600;
+}
+.landing-feature-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #10B981;
+}
+.landing-footer {
+  color: #374151; font-size: 12px; font-weight: 500; text-align: center;
+}
+.landing-footer span { color: #10B981; font-weight: 700; }
+
 .toast-solar {
   position: fixed; top: 20px; right: 20px; z-index: 1100;
   background: var(--bg-elevated); border: 1px solid rgba(255,255,255,0.1);
@@ -447,6 +556,7 @@ function ToastNotification({ show, message, onClose }) {
 // ─── Main Component ──────────────────────────────────────────────────────────
 
 export default function SolarGridCare() {
+  const [showLanding, setShowLanding] = useState(true);
   const [role, setRole] = useState("admin");
   const [activeScreen, setActiveScreen] = useState("dashboard");
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
@@ -595,7 +705,7 @@ export default function SolarGridCare() {
 
         {/* User */}
         <div className="px-4 py-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-          <div className="d-flex align-items-center gap-3">
+          <div className="d-flex align-items-center gap-3 mb-3">
             <div style={{
               width: 36, height: 36, borderRadius: 10,
               background: "rgba(255,255,255,0.05)",
@@ -609,6 +719,17 @@ export default function SolarGridCare() {
               <div style={{ fontSize: "11px", color: cfg.color, fontWeight: 600 }}>{cfg.label}</div>
             </div>
           </div>
+          <button onClick={() => setShowLanding(true)} style={{
+            width: "100%", background: "rgba(255,255,255,0.03)",
+            border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10,
+            padding: "9px 14px", cursor: "pointer", display: "flex",
+            alignItems: "center", gap: 8, color: "#64748B",
+            fontSize: "12px", fontWeight: 600, transition: "all 0.2s",
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; e.currentTarget.style.color = "#94A3B8"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.color = "#64748B"; }}>
+            <LogOut size={14} /> Voltar ao Início
+          </button>
         </div>
       </div>
     );
@@ -1440,7 +1561,106 @@ export default function SolarGridCare() {
     }
   }
 
+  // ─── Landing Page ────────────────────────────────────────────────────────
+
+  function handleEnterSystem(selectedRole) {
+    setRole(selectedRole);
+    setShowLanding(false);
+  }
+
+  function renderLanding() {
+    const profiles = [
+      {
+        role: "admin", title: "Administrador", user: "Admin Master",
+        desc: "Gerencie clientes, técnicos, ordens de serviço e relatórios do sistema.",
+        icon: Shield, color: "#A78BFA",
+        bg: "rgba(167,139,250,0.12)", glow: "rgba(167,139,250,0.08)",
+      },
+      {
+        role: "tecnico", title: "Técnico", user: "Carlos Santos",
+        desc: "Acompanhe e atualize suas ordens de serviço e manutenções atribuídas.",
+        icon: Wrench, color: "#60A5FA",
+        bg: "rgba(96,165,250,0.12)", glow: "rgba(96,165,250,0.08)",
+      },
+      {
+        role: "cliente", title: "Cliente", user: "João Silva",
+        desc: "Solicite manutenções e acompanhe o status das suas solicitações em tempo real.",
+        icon: User, color: "#34D399",
+        bg: "rgba(52,211,153,0.12)", glow: "rgba(52,211,153,0.08)",
+      },
+    ];
+
+    return (
+      <div className="landing-page">
+        <div className="landing-grid" />
+        <div className="landing-content">
+          {/* Logo */}
+          <div className="landing-logo-glow">
+            <Sun size={40} color="#fff" />
+          </div>
+
+          {/* Title */}
+          <h1 className="landing-title">
+            Gestão solar com<br /><span>engenharia de verdade.</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="landing-subtitle">
+            Plataforma completa de gestão de manutenção técnica de painéis solares.
+            Controle de ponta a ponta — da abertura do chamado à conclusão do serviço.
+          </p>
+
+          {/* Profile Cards */}
+          <div className="landing-cards">
+            {profiles.map((p) => (
+              <div
+                key={p.role}
+                className="landing-card"
+                style={{ "--card-accent": p.color, "--card-glow": p.glow }}
+                onClick={() => handleEnterSystem(p.role)}
+              >
+                <div className="landing-card-icon" style={{ background: p.bg }}>
+                  <p.icon size={28} color={p.color} />
+                </div>
+                <div className="landing-card-title">{p.title}</div>
+                <div className="landing-card-user" style={{ color: p.color }}>{p.user}</div>
+                <div className="landing-card-desc">{p.desc}</div>
+                <div className="landing-card-enter">
+                  Acessar painel <ArrowUpRight size={14} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Features */}
+          <div className="landing-features">
+            {["Multi-perfil de acesso", "Ordens de serviço em tempo real", "Relatórios e métricas", "Timeline de progresso"].map((f, i) => (
+              <div key={i} className="landing-feature">
+                <div className="landing-feature-dot" />
+                {f}
+              </div>
+            ))}
+          </div>
+
+          {/* Footer */}
+          <div className="landing-footer">
+            <span>SolarGrid Care</span> — Sistema de Gestão de Manutenção Fotovoltaica — 2026
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // ─── Render ──────────────────────────────────────────────────────────────
+
+  if (showLanding) {
+    return (
+      <>
+        <style>{STYLES}</style>
+        {renderLanding()}
+      </>
+    );
+  }
 
   return (
     <>
